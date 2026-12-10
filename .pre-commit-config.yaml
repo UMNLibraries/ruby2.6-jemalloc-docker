@@ -3,6 +3,9 @@
 # See also:
 #   * https://pre-commit.com/
 #   * https://pre-commit.com/hooks.html
+
+fail_fast: true
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -45,3 +48,10 @@ repos:
     rev: v0.19.1
     hooks:
       - id: gitlint
+
+  - repo: https://github.com/bridgecrewio/checkov
+    rev: 3.4.14
+    hooks:
+      - id: checkov
+        entry: "checkov --quiet --directory . --framework dockerfile"
+        files: Dockerfile
