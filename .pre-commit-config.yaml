@@ -50,7 +50,7 @@ repos:
       - id: gitlint
 
   - repo: https://github.com/bridgecrewio/checkov
-    rev: 3.3.30
+    rev: 3.4.14
     hooks:
       - id: checkov
         entry: "checkov --quiet --directory . --framework dockerfile"
