@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog, and this project follows Semantic
 Versioning for project releases.
 
+## [0.8.0](https://github.com/UMNLibraries/ruby2.6-jemalloc-docker/compare/v0.7.1...v0.8.0) (2026-12-10)
+
+
+### Features
+
+* add linting with checkov ([#66](https://github.com/UMNLibraries/ruby2.6-jemalloc-docker/issues/66)) ([76847bd](https://github.com/UMNLibraries/ruby2.6-jemalloc-docker/commit/76847bddbae1fc4fd26314b5d6354361648ca319))
+
 ## [0.7.1](https://github.com/UMNLibraries/ruby2.6-jemalloc-docker/compare/v0.7.0...v0.7.1) (2026-11-24)
 
 
