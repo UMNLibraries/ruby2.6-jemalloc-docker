@@ -20,3 +20,7 @@ This repository provides a Docker build based on
 * <https://engineering.binti.com/jemalloc-with-ruby-and-docker/>
 * <https://www.carmenhchung.com/how-we-halved-memory-with-jemalloc>
 * <https://jamesdoesdigital.com/articles/jemalloc-reduce-rails-memory/>
+
+## TO DO
+
+* FIXME: add checkov scan

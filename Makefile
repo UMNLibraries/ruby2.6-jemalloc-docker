@@ -42,7 +42,11 @@ lint:
 	checkov --quiet --directory . --framework dockerfile
 
 init:
-	pre-commit install
+	pre-commit install --install-hooks
+
+.PHONY: update upgrade
+update upgrade:
+	pre-commit autoupdate
 
 build:
 	docker build --progress=plain --platform "$(MULTIARCH_PLATFORMS)" --tag $(REGISTRY):latest .
