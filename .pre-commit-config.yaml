@@ -54,3 +54,4 @@ repos:
     hooks:
       - id: checkov
         entry: "checkov --quiet --directory . --framework dockerfile"
+        files: Dockerfile
