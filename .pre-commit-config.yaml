@@ -3,6 +3,9 @@
 # See also:
 #   * https://pre-commit.com/
 #   * https://pre-commit.com/hooks.html
+
+fail_fast: true
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
