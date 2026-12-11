@@ -46,16 +46,20 @@ __install__
 WORKDIR /tmp/build
 RUN <<__openssl__
 set -eux
-# Step: download OpenSSL source
+# download OpenSSL source
 wget -q "https://www.openssl.org/source/openssl-${OPENSSL_VERSION}.tar.gz"
 tar xzf "openssl-${OPENSSL_VERSION}.tar.gz"
 cd "openssl-${OPENSSL_VERSION}"
 
-# Step: configure and build OpenSSL
+# configure and build OpenSSL
 ./config --prefix=/opt/openssl --openssldir=/opt/openssl shared zlib
 make -j"$(nproc)"
 make test
 make install_sw
+
+# create a symlink to the CA certificates for OpenSSL
+mkdir -p /opt/openssl
+ln -sf /etc/ssl/certs/ca-certificates.crt /opt/openssl/cert.pem
 
 # Step: clean OpenSSL build artifacts
 rm -rf /tmp/build/openssl-*
@@ -79,7 +83,7 @@ make install
 rm -rf /tmp/build/jemalloc-*
 __jemalloc__
 
-# Build Ruby 2.6.x with jemalloc and OpenSSL 1.1.1
+# Build Ruby 2.6.x with jemalloc and OpenSSL
 ENV LD_LIBRARY_PATH=/opt/openssl/lib:/usr/local/lib
 RUN <<__ruby__
 set -eux

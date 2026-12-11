@@ -30,6 +30,7 @@ REGISTRY ?= ghcr.io/umnlibraries/ruby2.6-jemalloc
 MULTIARCH_TAG ?= sha-$(shell git rev-parse --short HEAD 2>/dev/null || echo local)
 MULTIARCH_PLATFORMS ?= linux/amd64,linux/arm64
 MULTIARCH_CACHE_DIR ?= .buildx-cache
+VERSION := $(shell cat version.txt)
 
 .PHONY: clean lint build tags push
 
@@ -50,18 +51,21 @@ update upgrade:
 build:
 	docker build --progress=plain --platform "$(MULTIARCH_PLATFORMS)" --tag $(REGISTRY):latest .
 
-tags:
-	docker tag $(REGISTRY):latest $(REGISTRY):0.0.5
-
-push:
-	docker push $(REGISTRY):latest
-	docker push $(REGISTRY):0.0.5
-
 build-amd64:
 	docker buildx build --platform linux/amd64 --load -t ruby2.6-jemalloc:amd64 .
 
 build-arm64:
 	docker buildx build --platform linux/arm64 --load -t ruby2.6-jemalloc:arm64 .
+
+tags:
+	docker tag $(REGISTRY):latest $(REGISTRY):$(VERSION)
+
+push:
+	docker push $(REGISTRY):latest
+	docker push $(REGISTRY):$(VERSION)
+
+test:
+	docker run --rm -it $(REGISTRY):$(VERSION) ruby -ropenssl -e 'puts OpenSSL::X509::DEFAULT_CERT_FILE; puts File.exist?(OpenSSL::X509::DEFAULT_CERT_FILE)'
 
 verify: build
 	./scripts/verify-ruby-jemalloc.sh $(REGISTRY):latest
