@@ -8,7 +8,7 @@ name: build-docker-image
 on: # yamllint disable-line rule:truthy
   push:
     tags:
-      - 'v*'
+      - 'v*.*.*'
 
 env:
   REGISTRY: ghcr.io
