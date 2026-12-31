@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog, and this project follows Semantic
 Versioning for project releases.
 
+## [0.8.2](https://github.com/UMNLibraries/ruby2.6-jemalloc-docker/compare/v0.8.1...v0.8.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ci:** deploy trigger ([#72](https://github.com/UMNLibraries/ruby2.6-jemalloc-docker/issues/72)) ([7392707](https://github.com/UMNLibraries/ruby2.6-jemalloc-docker/commit/7392707bbb97422a3fff785279af7adb0bb53e61))
+
 ## [0.8.1](https://github.com/UMNLibraries/ruby2.6-jemalloc-docker/compare/v0.8.0...v0.8.1) (2026-12-11)
 
 
